@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mahek Fatima — Backend & AI Engineer</title>
+<meta name="description" content="Mahek Fatima builds backends and AI agents that ask before they act. Currently building Treadmill." />
+<meta property="og:title" content="Mahek Fatima — Backend & AI Engineer" />
+<meta property="og:description" content="Backends and AI agents that ask before they act." />
+<meta name="theme-color" content="#f7f6f2" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314161a'/><text x='16' y='23' font-family='Georgia' font-style='italic' font-size='20' text-anchor='middle' fill='%2334d399'>M</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<span class="star" id="star" aria-hidden="true">✶</span>
+
+<div class="bar"><div class="in">
+  <a class="who" href="#top">Mahek Fatima<span>backend &amp; ai engineer</span></a>
+  <div class="br">
+    <div class="tog" role="group" aria-label="View as"><span class="knob"></span><button aria-pressed="true" data-v="human">human</button><button aria-pressed="false" data-v="machine">machine</button></div>
+    <button class="theme" id="theme" aria-label="Toggle theme"><span>◐</span></button>
+    <a class="btn" href="Mahek_Fatima_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  </div>
+</div></div>
+
+<header class="hero" id="top">
+  <p class="name intro" style="--i:0">Mahek Fatima<span class="cur"></span></p>
+  <p class="live intro" style="--i:1"><span class="dot"></span>online · <span id="clock">--:--:--</span> IST · UTC+5:30 · building <a href="#now" id="buildingNow">treadmill</a></p>
+  <h1 class="big"><span class="ln"><span style="--i:2">I build backends</span></span> <span class="ln"><span style="--i:3">and AI agents</span></span> <span class="ln"><span style="--i:4"><em>that ask before</em></span></span> <span class="ln"><span style="--i:5"><em>they act.</em></span></span></h1>
+  <p class="hdrs intro" style="--i:6">HTTP/1.1 <b>200 OK</b> · x-response-time: <span id="rt">38ms</span> · x-timezone: IST+05:30 · x-model: human-in-the-loop</p>
+</header>
+
+<div class="shell">
+  <aside class="side" aria-label="Sections">
+    <nav id="nav"></nav>
+    <div class="alog"><span class="t">access.log · you</span><div id="alog"></div></div>
+  </aside>
+
+  <main>
+    <!-- /about -->
+    <section class="sec" id="about" data-m="GET">
+      <p class="lbl"><b>GET</b>/about <span class="h hu">· tap an underlined phrase</span></p>
+      <div class="hu">
+        <p class="sent reveal">
+          Mahek Fatima is a <span class="k2" tabindex="0">backend &amp; AI engineer</span><span class="x">Python, FastAPI, PostgreSQL, Redis, LLM agents, evals</span>
+          at <span class="k2" tabindex="0">RARE</span><span class="x">backend engineer · auth, sessions &amp; API security</span> who builds <span class="k2" tabindex="0">agents that ask before they act</span><span class="x">the model drafts; a human presses send</span>.
+          Right now she’s building <span class="k2" tabindex="0">Treadmill</span><span class="x">cheaper models, nothing broken</span>,
+          has shipped at <span class="k2" tabindex="0">five hackathons</span><span class="x">Homingo, CodeQuest, Flip the Switch, Catalyst 2026, GitLab Transcend</span>,
+          and is <span class="k2" tabindex="0">open to work</span><span class="x">full-time, internships, remote or relocate</span>.
+        </p>
+        <button class="exp" id="exp">[ + ] expand all</button>
+      </div>
+      <pre class="ma" data-yaml="about"></pre>
+    </section>
+
+    <!-- /now -->
+    <section class="sec" id="now" data-m="GET">
+      <p class="lbl"><b>GET</b>/now <span class="h">· updated <span id="nowDate"></span></span></p>
+      <div class="hu" id="nowHu"></div>
+      <pre class="ma" data-yaml="now"></pre>
+    </section>
+
+    <!-- /work -->
+    <section class="sec" id="work" data-m="GET">
+      <p class="lbl"><b>GET</b>/work <span class="h hu">· hover a row</span></p>
+      <div class="hu">
+        <div class="filters reveal" id="filters" role="tablist"></div>
+        <div id="rows"></div>
+        <button class="more" id="more">ls -a archive/ <span>+</span></button>
+        <div class="archive" id="archive"></div>
+      </div>
+      <pre class="ma" data-yaml="work"></pre>
+    </section>
+
+    <!-- /hackathons -->
+    <section class="sec" id="hackathons" data-m="GET">
+      <p class="lbl"><b>GET</b>/hackathons <span class="h">· every one, newest first</span></p>
+      <div class="hu" id="hacks"></div>
+      <pre class="ma" data-yaml="hackathons"></pre>
+    </section>
+
+    <!-- /log -->
+    <section class="sec" id="log" data-m="GET">
+      <p class="lbl"><b>GET</b>/log <span class="h">· experience, open source, education</span></p>
+      <div class="log hu" id="logHu"></div>
+      <pre class="ma" data-yaml="log"></pre>
+    </section>
+
+    <!-- /notes -->
+    <section class="sec" id="notes" data-m="GET">
+      <p class="lbl"><b>GET</b>/notes <span class="h">· how I build</span></p>
+      <div class="notes hu" id="notesHu"></div>
+      <pre class="ma" data-yaml="notes"></pre>
+    </section>
+
+    <!-- /library -->
+    <section class="sec" id="library" data-m="GET">
+      <p class="lbl"><b>GET</b>/library <span class="h hu">· hover a title</span></p>
+      <div class="hu">
+        <div class="reading reveal" id="reading"></div>
+        <div class="filters reveal" id="shelfTabs" role="tablist"></div>
+        <ol class="books" id="books"></ol>
+      </div>
+      <pre class="ma" data-yaml="library"></pre>
+    </section>
+
+    <!-- /watching -->
+    <section class="sec" id="watching" data-m="GET">
+      <p class="lbl"><b>GET</b>/watching <span class="h hu">· drag or scroll the strip</span></p>
+      <div class="hu">
+        <div class="filters reveal" id="watchTabs" role="tablist"></div>
+        <p class="wline" id="wline"></p>
+        <div class="strip" id="strip"></div>
+        <p class="follow reveal" id="follow"></p>
+      </div>
+      <pre class="ma" data-yaml="watching"></pre>
+    </section>
+
+    <!-- /ask -->
+    <section class="sec" id="ask" data-m="POST">
+      <p class="lbl"><b class="p">POST</b>/ask <span class="h">· tap a command or press /</span></p>
+      <div class="term reveal">
+        <div class="tbar"><i></i><i></i><i></i><span>mahek@ist — zsh</span></div>
+        <div class="out" id="tout" aria-live="polite"></div>
+        <form id="tf"><span>mahek@ist ~ %</span><input id="tin" autocomplete="off" aria-label="Command" placeholder="type help" /></form>
+      </div>
+      <div class="chips"><button>whoami</button><button>cat now.txt</button><button>ls work/</button><button>cat hackathons.txt</button><button>ask "how do you keep agents safe?"</button><button>ask "open to work?"</button><button>clear</button></div>
+    </section>
+
+    <!-- /contact -->
+    <section class="sec" id="contact" data-m="POST">
+      <p class="lbl"><b class="o">POST</b>/contact</p>
+      <div class="rc-wrap">
+        <div class="rc-side reveal">
+          <h3>Let’s build something <em>that ships.</em></h3>
+          <p>Full-time backend or AI roles, internships, open source, or just a good conversation. I usually reply within a day.</p>
+          <div class="links" id="links"></div>
+        </div>
+        <div class="paper" id="paper">
+          <div class="cc"><h4>MAHEK FATIMA</h4><div>backend &amp; ai engineer</div><div class="muted" id="rdate">ist · --/--/----</div></div>
+          <hr />
+          <div id="rItems"></div>
+          <hr />
+          <div class="li"><span>hackathons</span><i></i><span id="rHack">×5</span></div>
+          <div class="li"><span>tests written</span><i></i><span id="rTests">300+</span></div>
+          <div class="li"><span>agents that send w/o asking</span><i></i><span>0</span></div>
+          <hr />
+          <div class="li tot"><span>TOTAL</span><i></i><span>1 engineer</span></div>
+          <div class="li muted"><span>status</span><i></i><span>ready to ship</span></div>
+          <a class="bc" href="Mahek_Fatima_Resume.pdf" target="_blank" rel="noopener" aria-label="Open résumé"></a>
+          <div class="cc muted">scan for résumé · thank you</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer><span>200 OK · served in <span id="srv">–</span> · <span id="ctype">text/human</span></span><span>© <span id="yr">2026</span> Mahek Fatima · India, UTC+5:30</span></footer>
+<div class="cover" id="cover" aria-hidden="true"><img alt="" /></div>
+<div class="whisper" id="whisper"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
